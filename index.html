@@ -18,7 +18,7 @@ main{padding:30px 34px 38px;min-width:0;max-width:1700px;width:100%;margin:0 aut
 @media(max-width:700px){.app{display:block}.sidebar{height:auto;position:sticky;z-index:5;top:0;padding:8px 12px;flex-direction:row;align-items:center;justify-content:space-between}.brand{padding:0}.brand-mark{height:32px;width:32px}.brand-name{display:block;font-size:17px}.brand-sub{display:none}.nav{display:flex;gap:2px}.nav button{padding:9px}.nav-icon{font-size:16px}.sidebar-bottom{display:none}main{padding:20px 14px 30px}.topbar{margin-bottom:18px}.page-title{font-size:24px}.date{font-size:10px}.pos-layout{grid-template-columns:1fr}.cart{position:static;grid-row:1}.cart-items{max-height:220px;min-height:90px}.empty-cart{height:90px}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.product-art{height:100px}.summary-strip{grid-template-columns:repeat(3,minmax(0,1fr))}.metric{display:block;padding:10px}.metric-label{font-size:8px}.metric-value{font-size:18px}.metric-icon{display:none}.catalog-heading{align-items:center}.search{width:140px}.section-note{font-size:10px}.section-title{font-size:17px}.catalog-tools .search-wrap{display:none}.product-name{font-size:11px}.page-toolbar{align-items:flex-start;gap:10px}.toolbar-actions{flex-wrap:wrap;justify-content:flex-end}.toolbar-actions button{padding:0 8px}.data-panel td,.data-panel th{padding:11px 10px}}
 </style>
 <style>
-.product-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}.product-photo~.art-label{background:#142820b8}.mini-product-image{width:100%;height:100%;object-fit:cover;border-radius:4px}.image-preview{display:flex;align-items:center;gap:12px;margin-top:9px}.image-preview img{width:72px;height:72px;border-radius:5px;border:1px solid var(--line);object-fit:cover}.image-input{height:auto;padding:8px;font-size:11px}.form-helper{font-size:10px;color:#87918a;margin-top:5px}
+.product-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}.product-photo~.art-label{background:#142820b8}.mini-product-image{width:100%;height:100%;object-fit:cover;border-radius:4px}.image-preview{display:flex;align-items:center;gap:12px;margin-top:9px}.image-preview[hidden]{display:none}.image-preview img{width:72px;height:72px;border-radius:5px;border:1px solid var(--line);object-fit:cover}.image-input{height:auto;padding:8px;font-size:11px}.form-helper{font-size:10px;color:#87918a;margin-top:5px}.camera-open{margin-top:9px}.camera-panel{margin-top:9px}.camera-panel video{display:block;width:100%;max-height:240px;background:#202b28;border-radius:5px}.camera-actions{display:flex;gap:8px;margin-top:8px}
 .art-food-drinks{background:linear-gradient(135deg,#47704e,#a9a64f)}
 </style>
 <style>
@@ -90,9 +90,9 @@ main{padding:30px 34px 38px;min-width:0;max-width:1700px;width:100%;margin:0 aut
     <button class="active" data-page="pos"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h14a2 2 0 0 1 2 2v9H3v-9a2 2 0 0 1 2-2Z"/><path d="M7 9V5h10v4M3 15h18M7 12h2m3 0h2m3 0h2M7 17v3m10-3v3"/></svg></span><span class="nav-text">Point of sale</span></button>
     <button data-page="inventory"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 8 9 5 9-5v10l-9 5-9-5V8Z"/><path d="M12 13v10M7.5 5.5l9 5"/></svg></span><span class="nav-text">Inventory</span></button>
     <button data-page="orders"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v4a2 2 0 0 0 0 4v4H4v-4a2 2 0 0 0 0-4V6Z"/><path d="M9 9v1m0 3v2m4-6v1m0 3v2"/></svg></span><span class="nav-text">Orders</span></button>
-    <button data-page="reservations"><span class="nav-icon">▣</span><span class="nav-text">Reservations</span></button>
+    <button data-page="reservations"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18M7 14h2m3 0h2m3 0h1M7 17h2m3 0h2"/></svg></span><span class="nav-text">Reservations</span></button>
     <button data-page="tournaments"><span class="nav-icon">♛</span><span class="nav-text">Tournaments</span></button>
-    <button data-page="sales"><span class="nav-icon">▥</span><span class="nav-text">Sales report</span></button>
+    <button data-page="sales"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16h16M8 16v-4m4 4V8m4 8v-6"/></svg></span><span class="nav-text">Sales report</span></button>
     <button data-page="activity"><span class="nav-icon">◴</span><span class="nav-text">Activity</span></button>
     <button data-page="accounts" id="accounts-nav" hidden><span class="nav-icon">♙</span><span class="nav-text">Accounts</span></button>
   </nav>
@@ -181,6 +181,7 @@ main{padding:30px 34px 38px;min-width:0;max-width:1700px;width:100%;margin:0 aut
 <template id="product-subcategory-template"><label class="form-label" for="new-subcategory">Item type / subcategory</label><select class="form-control" id="new-subcategory"><option value="Unspecified">Unspecified</option></select></template>
 <template id="product-preorder-template"><label class="stock-visibility-filter product-preorder-toggle"><input id="new-is-preorder" type="checkbox"> Available for pre-order</label><div class="product-arrival-wrap" id="product-arrival-wrap" hidden><label class="form-label" for="new-product-arrival">Expected arrival date</label><input class="form-control" id="new-product-arrival" type="date"></div></template>
 <template id="product-description-template"><label class="form-label" for="new-description">Description</label><textarea class="form-control description-control" id="new-description" maxlength="500" placeholder="Add details about this product"></textarea></template>
+<template id="product-camera-template"><button class="secondary-button camera-open" id="open-product-camera" type="button">Take photo</button><div class="camera-panel" id="product-camera-panel" hidden><video id="product-camera-video" autoplay playsinline muted aria-label="Camera preview"></video><div class="camera-actions"><button class="secondary-button" id="capture-product-photo" type="button" disabled>Capture photo</button><button class="secondary-button" id="cancel-product-camera" type="button">Cancel camera</button></div></div></template>
 <template id="quick-switch-template"><section class="profile-switch-section"><h3 class="profile-switch-title">Switch user</h3><p class="profile-switch-note">Select another account and enter its password.</p><div class="profile-switch-empty" id="switch-user-empty" hidden>No other accounts are available.</div><form class="login-form" id="quick-switch-form"><label for="switch-account">User</label><select class="form-control" id="switch-account" required></select><label for="switch-password">Password</label><input class="form-control" id="switch-password" type="password" required autocomplete="off"><button class="primary-button" type="submit">Switch user</button><div class="login-error" id="switch-user-error" role="alert" aria-live="polite"></div></form></section></template>
 <div class="toast" id="toast" role="status"></div>
 <script>
@@ -248,7 +249,7 @@ function printReceipt(order) {
 const colorFor = product => 'art-' + (product.art || 'accessory');
 const formatDate = value => value ? new Date(`${value}T12:00:00`).toLocaleDateString('es-MX') : 'Date pending';
 const productSubcategoryOptions = {
- 'Pokémon':['Pack','ETB','Blister','Booster bundle','Build & Battle','UPC','Single card','Other'],
+ 'Pokémon':['Pack','ETB','Blister','Booster bundle','Build & Battle','UPC','Tin','Mini Tin','Single card','Other'],
  'One Piece':['Pack','Single card','Starter deck','Booster box','Other'],
  'Magic':['Pack','Booster box','Bundle','Commander deck','Single card','Other'],
  'Yu-Gi-Oh!':['Pack','Tin','Structure deck','Single card','Other'],
@@ -612,7 +613,7 @@ document.getElementById('cart-items').addEventListener('click', event => {
 });
 document.getElementById('inventory-body').addEventListener('click', event => { const row = event.target.closest('[data-product-details]'); if (row) showInventoryDetails(row.dataset.productDetails); });
 document.getElementById('inventory-body').addEventListener('keydown', event => { const row = event.target.closest('[data-product-details]'); if (!row || !['Enter',' '].includes(event.key)) return; event.preventDefault(); showInventoryDetails(row.dataset.productDetails); });
-const openModal = id => document.getElementById(id).classList.add('open'); const closeModal = el => el.classList.remove('open');
+const openModal = id => document.getElementById(id).classList.add('open'); const closeModal = el => { if (el.id === 'product-modal') stopProductCamera(); el.classList.remove('open'); };
 document.querySelectorAll('[data-close]').forEach(button => button.addEventListener('click', () => closeModal(button.closest('.modal-backdrop'))));
 document.querySelectorAll('.modal-backdrop').forEach(backdrop => backdrop.addEventListener('click', event => { if (event.target === backdrop) closeModal(backdrop); }));
 document.getElementById('add-reservation').addEventListener('click', () => {
@@ -752,7 +753,7 @@ function setProductPreorderEnabled(enabled) {
  document.getElementById('new-product-arrival').required = enabled;
  if (!enabled) document.getElementById('new-product-arrival').value = '';
 }
-function resetProductEditor() { document.getElementById('product-form').reset(); document.getElementById('new-stock').value = '1'; setProductPreorderEnabled(false); populateProductSubcategories(document.getElementById('new-category').value); document.getElementById('product-image').value = ''; document.getElementById('image-preview-wrap').hidden = true; document.getElementById('image-preview').removeAttribute('src'); editingProductId = null; pendingImage = null; removeProductImage = false; }
+function resetProductEditor() { stopProductCamera(); document.getElementById('product-form').reset(); document.getElementById('new-stock').value = '1'; setProductPreorderEnabled(false); populateProductSubcategories(document.getElementById('new-category').value); document.getElementById('product-image').value = ''; document.getElementById('image-preview-wrap').hidden = true; document.getElementById('image-preview').removeAttribute('src'); editingProductId = null; pendingImage = null; removeProductImage = false; }
 function openProductEditor(productId = null) {
  resetProductEditor(); editingProductId = productId;
  const product = products.find(item => item.id === productId);
@@ -777,15 +778,63 @@ function openProductEditor(productId = null) {
  }
  openModal('product-modal');
 }
-async function compressProductImage(file) { if (!file.type.startsWith('image/')) throw new Error('Choose an image file.'); if (file.size > 15 * 1024 * 1024) throw new Error('Choose an image smaller than 15 MB.'); const bitmap = await createImageBitmap(file); const scale = Math.min(1, 640 / Math.max(bitmap.width, bitmap.height)); const canvas = document.createElement('canvas'); canvas.width = Math.max(1, Math.round(bitmap.width * scale)); canvas.height = Math.max(1, Math.round(bitmap.height * scale)); const context = canvas.getContext('2d'); context.fillStyle = '#ffffff'; context.fillRect(0, 0, canvas.width, canvas.height); context.drawImage(bitmap, 0, 0, canvas.width, canvas.height); bitmap.close(); return canvas.toDataURL('image/jpeg', 0.8); }
+function resizeProductImage(source, width, height) { const scale = Math.min(1, 640 / Math.max(width, height)); const canvas = document.createElement('canvas'); canvas.width = Math.max(1, Math.round(width * scale)); canvas.height = Math.max(1, Math.round(height * scale)); const context = canvas.getContext('2d'); context.fillStyle = '#ffffff'; context.fillRect(0, 0, canvas.width, canvas.height); context.drawImage(source, 0, 0, canvas.width, canvas.height); return canvas.toDataURL('image/jpeg', 0.8); }
+async function compressProductImage(file) { if (!file.type.startsWith('image/')) throw new Error('Choose an image file.'); if (file.size > 15 * 1024 * 1024) throw new Error('Choose an image smaller than 15 MB.'); const bitmap = await createImageBitmap(file); try { return resizeProductImage(bitmap, bitmap.width, bitmap.height); } finally { bitmap.close(); } }
+function setProductImage(image) { pendingImage = image; removeProductImage = false; document.getElementById('image-preview').src = image; document.getElementById('image-preview-wrap').hidden = false; }
+let productCameraStream = null;
+let productCameraRequest = 0;
+function stopProductCamera() {
+ productCameraRequest++;
+ if (productCameraStream) productCameraStream.getTracks().forEach(track => track.stop());
+ productCameraStream = null;
+ document.getElementById('product-camera-video').srcObject = null;
+ document.getElementById('product-camera-panel').hidden = true;
+ document.getElementById('open-product-camera').hidden = false;
+ document.getElementById('capture-product-photo').disabled = true;
+}
 document.getElementById('add-product').addEventListener('click', () => openProductEditor());
 document.getElementById('product-form').insertBefore(document.getElementById('product-subcategory-template').content,document.querySelector('label[for="new-sku"]'));
 document.getElementById('new-category').addEventListener('change',event=>populateProductSubcategories(event.target.value));
 document.getElementById('product-form').insertBefore(document.getElementById('product-description-template').content, document.querySelector('label[for="product-image"]'));
 document.getElementById('product-form').insertBefore(document.getElementById('product-preorder-template').content,document.querySelector('label[for="product-image"]'));
+document.getElementById('product-image').after(document.getElementById('product-camera-template').content);
 document.getElementById('new-is-preorder').addEventListener('change',event=>setProductPreorderEnabled(event.target.checked));
-document.getElementById('product-image').addEventListener('change', async event => { const file = event.target.files[0]; if (!file) return; try { pendingImage = await compressProductImage(file); removeProductImage = false; document.getElementById('image-preview').src = pendingImage; document.getElementById('image-preview-wrap').hidden = false; } catch (error) { event.target.value = ''; toast(error.message || 'Could not load this image.'); } });
-document.getElementById('remove-image').addEventListener('click', () => { pendingImage = null; removeProductImage = true; document.getElementById('product-image').value = ''; document.getElementById('image-preview-wrap').hidden = true; document.getElementById('image-preview').removeAttribute('src'); });
+document.getElementById('open-product-camera').addEventListener('click', async () => {
+ const request = ++productCameraRequest;
+ const panel = document.getElementById('product-camera-panel');
+ const video = document.getElementById('product-camera-video');
+ panel.hidden = false;
+ document.getElementById('open-product-camera').hidden = true;
+ try {
+  if (!navigator.mediaDevices?.getUserMedia) throw new Error('Camera access is not available on this device.');
+  const stream = await navigator.mediaDevices.getUserMedia({video:true, audio:false});
+  if (request !== productCameraRequest) { stream.getTracks().forEach(track => track.stop()); return; }
+  productCameraStream = stream;
+  stream.getVideoTracks().forEach(track => track.addEventListener('ended', () => { if (request === productCameraRequest) { stopProductCamera(); toast('Camera disconnected. Connect it and try again.'); } }, {once:true}));
+  video.srcObject = stream;
+  await video.play();
+  if (request === productCameraRequest) document.getElementById('capture-product-photo').disabled = false;
+ } catch (error) {
+  if (request !== productCameraRequest) return;
+  stopProductCamera();
+  const message = error.name === 'NotAllowedError' ? 'Camera access denied. Check your camera permissions.' : error.name === 'NotFoundError' ? 'No camera found. Connect a camera and try again.' : `Could not start the camera: ${error.message || 'unknown error'}`;
+  toast(message);
+ }
+});
+document.getElementById('cancel-product-camera').addEventListener('click', stopProductCamera);
+document.getElementById('capture-product-photo').addEventListener('click', () => {
+ const video = document.getElementById('product-camera-video');
+ if (!video.videoWidth || !video.videoHeight) { toast('Camera is not ready yet. Please try again.'); return; }
+ try {
+  const image = resizeProductImage(video, video.videoWidth, video.videoHeight);
+  document.getElementById('product-image').value = '';
+  setProductImage(image);
+  stopProductCamera();
+ } catch (error) { toast(`Could not capture photo: ${error.message || 'unknown error'}`); }
+});
+document.getElementById('product-image').addEventListener('change', async event => { const file = event.target.files[0]; if (!file) return; stopProductCamera(); const request = productCameraRequest; try { const image = await compressProductImage(file); if (request === productCameraRequest) setProductImage(image); } catch (error) { if (request === productCameraRequest) { event.target.value = ''; toast(error.message || 'Could not load this image.'); } } });
+document.getElementById('remove-image').addEventListener('click', () => { stopProductCamera(); pendingImage = null; removeProductImage = true; document.getElementById('product-image').value = ''; document.getElementById('image-preview-wrap').hidden = true; document.getElementById('image-preview').removeAttribute('src'); });
+window.addEventListener('pagehide', stopProductCamera);
 document.getElementById('product-form').addEventListener('submit', event => {
  event.preventDefault();
  const name = document.getElementById('new-name').value.trim();
